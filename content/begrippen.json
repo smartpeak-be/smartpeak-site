@@ -1,6 +1,7 @@
 [
   {"slug": "afname", "term": "Afname", "uitleg": "De stroom die je van het net haalt. Die betaal je aan je leverancier, samen met de netkosten en heffingen."},
   {"slug": "belpex", "term": "Belpex", "uitleg": "De Belgische groothandelsprijs voor elektriciteit op de day-aheadmarkt, in euro per MWh. Dynamische en veel variabele contracten rekenen ermee."},
+  {"slug": "bypass", "term": "Bypass", "uitleg": "Een omschakelaar waarmee je een toestel overbrugt, zodat je woning rechtstreeks op het net komt. Handig als een omvormer met back-up uitvalt of onderhoud nodig heeft."},
   {"slug": "capaciteitstarief", "term": "Capaciteitstarief", "uitleg": "Het deel van je nettarieven dat afhangt van je hoogste kwartierpiek per maand. Je betaalt op het gemiddelde van je maandpieken over 12 maanden, met een minimum van 2,5 kW.", "link": "/artikels/wat-is-het-capaciteitstarief-en-hoe-bespaar-je-erop/"},
   {"slug": "certificaten", "term": "Certificaatkosten", "uitleg": "Kosten per kWh die je leverancier doorrekent omdat hij groenestroom- en warmtekrachtcertificaten moet inleveren. Ze staan op de tariefkaart."},
   {"slug": "cyclus", "term": "Cyclus", "uitleg": "Eén keer de batterij volledig laden en ontladen. Twee keer half laden en ontladen telt samen ook als één cyclus."},
