@@ -3,7 +3,7 @@
   "title": "Wat is het capaciteitstarief en hoe bespaar je erop?",
   "description": "Zo werkt het capaciteitstarief in Vlaanderen in 2026: maandpiek, 12-maandengemiddelde, het tarief per kW en wat spreiden of een batterij kan doen.",
   "date": "2025-11-08",
-  "modified": "2026-10-30",
+  "modified": "2026-12-04",
   "image": "/assets/img/grafieken/capaciteitstarief-piek.webp",
   "image_alt": "Grafiek van de afname per kwartier op één avond: koken terwijl de auto laadt geeft een piek van 10,4 kW, met piekbeperking haalt de woning maximaal 6 kW van het net en levert de batterij de rest.",
   "legacy_path": "/wat-is-het-capaciteitstarief-en-hoe-bespaar-je-erop/"
@@ -18,9 +18,10 @@
 <p>Je digitale meter meet elk kwartier hoeveel stroom je van het net afneemt. Het kwartier met het hoogste gemiddelde vermogen in een maand is je <strong>maandpiek</strong>, uitgedrukt in <dfn data-begrip="kw">kW</dfn> (<a href="https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/capaciteitstarief" rel="noopener">Vlaamse Nutsregulator</a>).</p>
 <p>Een voorbeeld: neem je tussen 18:30 en 18:45 samen 1,5 kWh af, dan komt dat neer op een gemiddeld vermogen van 6 kW. Is dat je hoogste kwartier van de maand, dan is 6 kW je maandpiek.</p>
 <p>Belangrijk: het gaat om het gemiddelde over een volledig kwartier. Een waterkoker die twee minuten op 2 kW staat, weegt nauwelijks door. Een oven, kookplaat en laadpaal die samen een kwartier lang draaien, wel. Heb je zonnepanelen, dan tellen alleen je afnamepieken mee, niet je injectiepieken.</p>
-<h3>Het gemiddelde over 12 maanden</h3>
-<p>Krijg je een jaarafrekening, dan berekent de netbeheerder je <strong>facturatiepiek</strong>: het gemiddelde van je maandpieken over de voorbije 12 maanden. Daarop wordt het tarief per kW per jaar toegepast. Krijg je een maandfactuur, dan wordt telkens je laatste maandpiek aangerekend tegen een tarief per kW per maand. Zo beschrijft <a href="https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/capaciteitstarief" rel="noopener">de Vlaamse Nutsregulator</a> de berekening.</p>
-<p>Eén uitschieter telt dus mee, maar weegt maar voor een twaalfde in het jaargemiddelde. Structureel hoge pieken wegen het zwaarst.</p>
+<h3>Een rollend gemiddelde over 12 maanden</h3>
+<p>Je betaalt niet op de piek van één maand. Elke maand berekent de netbeheerder je <strong>gemiddelde maandpiek</strong>: het gemiddelde van je maandpieken over de laatste 12 maanden, met minstens 2,5 kW per maand. Het venster schuift dus elke maand een maand op (<a href="https://www.fluvius.be/sites/fluvius/files/2024-07/schattingsmethodiek-maandpieken-capaciteitstarief.pdf" rel="noopener">Fluvius</a>).</p>
+<p>Krijg je een maandfactuur, dan komt elke maand je laatste gemiddelde maandpiek op de factuur, tegen een tarief per kW per maand. Krijg je een jaarafrekening, dan berekent de netbeheerder over de afrekenperiode je <strong>facturatiepiek</strong>, het gemiddelde van die gemiddelde maandpieken, tegen een tarief per kW per jaar. In beide gevallen telt dus het rollende 12-maandengemiddelde, niet de piek van die ene maand (<a href="https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/capaciteitstarief" rel="noopener">Vlaamse Nutsregulator</a>).</p>
+<p>Dat heeft twee gevolgen. Een uitschieter weegt maar voor een twaalfde, maar wel een jaar lang. Lagen je pieken rond 5 kW en haal je één maand 10 kW, dan stijgt je gemiddelde met zo'n 0,4 kW, en die maand blijft de 11 maanden erna meetellen, ook als je intussen weer op 5 kW zit. En een verandering werkt traag door: ga je structureel hoger pieken, bijvoorbeeld omdat je thuis een elektrische wagen laadt terwijl er gekookt wordt, dan kruipt je gemiddelde maand na maand omhoog. Verlaag je je pieken, dan zakt het even geleidelijk. Het volle effect zie je pas na 12 maanden.</p>
 <h3>Het minimum van 2,5 kW</h3>
 <p>Iedereen betaalt minstens voor een piek van <strong>2,5 kW</strong>, ook als je werkelijke piek lager ligt. Zo draagt iedereen bij aan de kosten van het net. Heb je nog een klassieke meter, dan betaal je altijd dat minimum als vast bedrag, omdat je piek niet gemeten kan worden. De rest van de netkosten betaal je dan via een hoger tarief per kWh dan met een digitale meter (<a href="https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/capaciteitstarief" rel="noopener">Vlaamse Nutsregulator</a>).</p>
 <h2>Wat kost het capaciteitstarief in 2026?</h2>
@@ -66,8 +67,8 @@
 <h2>Veelgehoorde misverstanden</h2>
 <h3>"Met een batterij betaal je geen capaciteitstarief meer"</h3>
 <p>Nee. Je betaalt altijd minstens voor 2,5 kW. Een batterij kan je piek verlagen, niet het tarief laten verdwijnen.</p>
-<h3>"Eén hoge piek kost je het hele jaar"</h3>
-<p>Bij een jaarafrekening telt een maandpiek voor een twaalfde mee in het gemiddelde. Het zijn vooral pieken die elke maand terugkomen die doorwegen.</p>
+<h3>"Eén hoge piek bepaalt je hele capaciteitstarief"</h3>
+<p>Niet helemaal. Een uitschieter blijft wel 12 maanden meetellen, maar telt maar voor een twaalfde mee in je gemiddelde, bij een maandfactuur net zo goed als bij een jaarafrekening. Pieken die elke maand terugkomen, wegen veel zwaarder.</p>
 <h3>"Een warmtepomp is slecht voor het capaciteitstarief"</h3>
 <p>Niet per se. Een goed ingestelde warmtepomp draait lang op laag vermogen. Het wordt pas een probleem als de elektrische bijverwarming bijspringt of als ze samenvalt met andere grote verbruikers.</p>
 <h2>Hoe pakken we dit aan?</h2>
@@ -76,6 +77,7 @@
 <h3>Bronnen</h3>
 <ul>
 <li><a href="https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/capaciteitstarief" rel="noopener">Vlaamse Nutsregulator, Capaciteitstarief (tarief 2026, minimum, gemiddelde maandpiek)</a></li>
+<li><a href="https://www.fluvius.be/sites/fluvius/files/2024-07/schattingsmethodiek-maandpieken-capaciteitstarief.pdf" rel="noopener">Fluvius, Validatie, schattingen, interpolatie en default bepaling in het kader van het capaciteitstarief (berekening rollende gemiddelde maandpiek, minimum 2,5 kW per maand)</a></li>
 <li><a href="https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/hoeveel-bedragen-de-distributienettarieven" rel="noopener">Vlaamse Nutsregulator, Hoeveel bedragen de distributienettarieven? (tariefbladen 2026 per netbeheerder)</a></li>
 <li><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/groene-energie/zonnepanelen/thuisbatterij" rel="noopener">Vlaanderen.be, Thuisbatterij</a></li>
 <li><a href="https://www.fluvius.be/nl/aansluitingen/uren-van-het-dag-en-nachttarief" rel="noopener">Fluvius, Uren van het dag- en nachttarief</a></li>
