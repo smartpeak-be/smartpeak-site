@@ -1,0 +1,52 @@
+{
+  "page": "/hulp/thuisbatterij-aanmelden-fluvius/",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Hulp",
+      "title": "Je thuisbatterij aanmelden bij Fluvius",
+      "sub": "Wanneer, wat je nodig hebt en hoe je het doet."
+    },
+    {
+      "type": "text",
+      "title": "Na de keuring meld je zelf aan",
+      "body": "Een vast aangesloten thuisbatterij wordt eerst gekeurd. Daarna meld je ze aan in Mijn Fluvius. Doe het zo snel mogelijk, en zeker binnen 30 dagen: te laat aanmelden kan een administratieve kost opleveren.",
+      "source": "Bron: Vlaanderen.be en Fluvius."
+    },
+    {
+      "type": "list",
+      "title": "Wat heb je nodig?",
+      "items": [
+        "Je eID of itsme om in te loggen.",
+        "Het keuringsverslag en een eendraadschema.",
+        "Merk, type, vermogen en capaciteit van batterij en omvormer.",
+        "Je EAN-nummer, van je energiefactuur."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Zo doe je het",
+      "items": [
+        "Log in op Mijn Fluvius.",
+        "Ga naar Groene stroom.",
+        "Meld een nieuwe installatie aan en vul de gegevens in.",
+        "Laad het keuringsverslag op en verstuur."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Reken op wat geduld",
+      "body": "Volgens Fluvius is er door het grote aantal aanmeldingen een achterstand. Op 17 november 2026 verwerkte Fluvius de meldingen van 21 januari 2026.",
+      "source": "Bron: Fluvius."
+    },
+    {
+      "type": "cta",
+      "title": "De volledige gids",
+      "sub": "Met wat je doet als er ook iets aan je zonnepanelen verandert.",
+      "url": "smartpeak.be/hulp"
+    }
+  ],
+  "facebook": "Is je thuisbatterij gekeurd? Dan moet je ze nog aanmelden bij Fluvius. Dat doe je zelf, online in Mijn Fluvius.\n\nDoe het zo snel mogelijk na de keuring, en zeker binnen 30 dagen. Meld je te laat aan, dan kan Fluvius een administratieve kost aanrekenen.\n\nJe hebt nodig: je eID of itsme, het keuringsverslag en een eendraadschema, merk, type, vermogen en capaciteit van je batterij en omvormer, en je EAN-nummer van je energiefactuur. In Mijn Fluvius ga je naar Groene stroom en meld je een nieuwe installatie aan.\n\nReken daarna op wat geduld. Volgens Fluvius is er door het grote aantal aanmeldingen een achterstand: op 17 november 2026 verwerkte Fluvius de meldingen van 21 januari 2026.\n\nLees meer: https://smartpeak.be/hulp/thuisbatterij-aanmelden-fluvius/",
+  "instagram": "Thuisbatterij gekeurd? Vergeet ze dan niet aan te melden bij Fluvius.\n\nDat doe je zelf in Mijn Fluvius, bij Groene stroom, zo snel mogelijk en zeker binnen 30 dagen na de keuring. Je hebt je eID of itsme nodig, het keuringsverslag, een eendraadschema, de gegevens van batterij en omvormer en je EAN-nummer.\n\nDe volledige gids: link in bio (smartpeak.be/hulp).\n\n#thuisbatterij #fluvius #keuring #zonnepanelen",
+  "first_comment": "Lees meer: https://smartpeak.be/hulp/thuisbatterij-aanmelden-fluvius/"
+}

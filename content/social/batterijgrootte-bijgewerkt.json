@@ -1,0 +1,38 @@
+{
+  "page": "/artikels/waarom-thuisbatterijen-groter-worden/",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Bijgewerkt",
+      "title": "Worden thuisbatterijen groter?",
+      "image": "/assets/img/grafieken/batterijgrootte-vlaanderen.webp"
+    },
+    {
+      "type": "text",
+      "title": "Eerst leek het van wel",
+      "body": "Begin november kwam Solar Magazine voor de eerste vijf maanden van 2026 nog uit op ruim 21 kWh per nieuwe thuisbatterij. Met de bijgewerkte cijfers van Fluvius hield dat geen stand.",
+      "source": "Bron: Solar & Storage Magazine, op basis van cijfers van Fluvius."
+    },
+    {
+      "type": "stat",
+      "title": "Gemiddeld per nieuwe thuisbatterij, januari tot augustus 2026",
+      "value": "7,6 kWh",
+      "sub": "Tegenover 11,1 kWh in dezelfde maanden van 2025.",
+      "source": "Bron: Solar & Storage Magazine, december 2026, op basis van cijfers van Fluvius."
+    },
+    {
+      "type": "text",
+      "title": "Een gemiddelde zegt weinig over jouw woning",
+      "body": "Een kleine en een grote batterij tellen er elk één keer in mee. Wat bij jou past, hangt af van je overschot, je verbruik en je plannen."
+    },
+    {
+      "type": "cta",
+      "title": "Lees het hele artikel",
+      "sub": "Met de cijfers en wanneer meer opslag wel zinvol is.",
+      "url": "smartpeak.be/artikels"
+    }
+  ],
+  "facebook": "In november schreven we dat thuisbatterijen groter worden. De nieuwste cijfers van Fluvius zeggen iets anders, dus we pasten ons artikel aan.\n\nVolgens Solar & Storage Magazine, op basis van die cijfers, hadden nieuwe thuisbatterijen in Vlaanderen in de eerste acht maanden van 2026 gemiddeld 7,6 kWh opslag. In dezelfde maanden van 2025 was dat 11,1 kWh. Begin november leek het nog andersom, maar registraties worden maanden later nog aangevuld.\n\nEen gemiddelde zegt ook weinig over jouw woning: een kleine en een grote batterij tellen er elk één keer in mee. Wat bij jou past, hangt af van hoeveel zonnestroom je overhebt, wanneer je verbruikt en wat je nog plant, zoals een elektrische wagen of een warmtepomp.\n\nLees meer: https://smartpeak.be/artikels/waarom-thuisbatterijen-groter-worden/",
+  "instagram": "Worden thuisbatterijen groter? De nieuwste cijfers zeggen van niet.\n\nVolgens Solar & Storage Magazine, op basis van cijfers van Fluvius, hadden nieuwe thuisbatterijen in Vlaanderen in de eerste acht maanden van 2026 gemiddeld 7,6 kWh opslag, tegenover 11,1 kWh een jaar eerder. Begin november leek het nog andersom.\n\nMaar een gemiddelde zegt weinig over jouw woning. Het hele artikel: link in bio (smartpeak.be/artikels).\n\n#thuisbatterij #zonnepanelen #fluvius #OostVlaanderen",
+  "first_comment": "Lees meer: https://smartpeak.be/artikels/waarom-thuisbatterijen-groter-worden/"
+}
