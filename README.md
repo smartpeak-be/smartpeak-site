@@ -42,7 +42,7 @@ Elk inhoudsbestand begint met een meta-blok:
 -->
 ```
 
-`section` zet een pagina automatisch in het overzicht via `{{list_<section>}}` (bv. `{{list_oplossingen}}`, `{{list_hulp}}`). Artikels hebben `date` en optioneel `image` en `legacy_path` (oude WordPress-URL die doorverwijst). Verandert er inhoudelijk iets, zet dan `modified`: bij een artikel verschijnt "bijgewerkt op" naast de datum, bij een hulpgids (met `published`) onderaan in het auteursvak.
+`section` zet een pagina automatisch in het overzicht via `{{list_<section>}}` (bv. `{{list_oplossingen}}`, `{{list_hulp}}`). Artikels hebben `date` en optioneel `image` en `legacy_path` (oude WordPress-URL die doorverwijst). Onder elk artikel staat "Lees ook" met zes gerelateerde artikels (`related_posts` in `build.py`): eerst de artikels waarnaar de tekst verwijst, dan artikels die ernaar verwijzen of over hetzelfde gaan. Wil je er zelf een vooraan zetten, geef dan `"related": ["<bestandsnaam>"]` mee. De homepage toont de zes nieuwste artikels (`HOME_ARTICLES`). Verandert er inhoudelijk iets, zet dan `modified`: bij een artikel verschijnt "bijgewerkt op" naast de datum, bij een hulpgids (met `published`) onderaan in het auteursvak.
 
 Beschikbare tokens in pagina's: `{{email}}`, `{{phone}}`, `{{phone_href}}`, `{{analysis_url}}`, `{{analysis_widget}}`, `{{cta}}`, `{{brand_logos}}`, `{{article_list}}`, `{{realisaties}}`, `{{realisaties_<merk>}}` (blok "Uit onze realisaties" onderaan een productpagina, bv. `{{realisaties_sigenergy}}`), `{{reviews}}`, `{{reviews_short}}`.
 
