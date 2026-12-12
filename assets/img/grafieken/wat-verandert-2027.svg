@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Instrument Sans, Segoe UI, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="150" y="82" font-size="40" font-weight="650" fill="#1f272e">Wat verandert er in 2027?</text>
+<text x="150" y="128" font-size="27" fill="#4b5661">Voor wie zonnepanelen, een thuisbatterij of een laadpaal heeft, in Vlaanderen</text>
+<text x="360.0" y="200.0" font-size="30" fill="#0b7a42" font-weight="650" text-anchor="middle">1 januari 2027</text>
+<line x1="150" x2="570" y1="218" y2="218" stroke="#0b7a42" stroke-width="4"/>
+<rect x="150" y="242" width="420" height="96" rx="18" fill="#e9f8ef" stroke="#bfe9cf" stroke-width="3"/>
+<text x="360.0" y="286.0" font-size="27" fill="#1f272e" font-weight="650" text-anchor="middle">Accijns elektriciteit</text>
+<text x="360.0" y="320.0" font-size="22" fill="#4b5661" text-anchor="middle">daalt naar € 39,20 per MWh</text>
+<rect x="150" y="354" width="420" height="96" rx="18" fill="#e9f8ef" stroke="#bfe9cf" stroke-width="3"/>
+<text x="360.0" y="398.0" font-size="27" fill="#1f272e" font-weight="650" text-anchor="middle">Nettarieven elektriciteit</text>
+<text x="360.0" y="432.0" font-size="22" fill="#4b5661" text-anchor="middle">gemiddeld gezin +7,6%</text>
+<rect x="150" y="466" width="420" height="96" rx="18" fill="#e9f8ef" stroke="#bfe9cf" stroke-width="3"/>
+<text x="360.0" y="510.0" font-size="27" fill="#1f272e" font-weight="650" text-anchor="middle">Vaste vergoeding</text>
+<text x="360.0" y="544.0" font-size="22" fill="#4b5661" text-anchor="middle">pro rata, per dag dat je klant bent</text>
+<rect x="150" y="578" width="420" height="96" rx="18" fill="#e9f8ef" stroke="#bfe9cf" stroke-width="3"/>
+<text x="360.0" y="622.0" font-size="27" fill="#1f272e" font-weight="650" text-anchor="middle">Dynamisch contract</text>
+<text x="360.0" y="656.0" font-size="22" fill="#4b5661" text-anchor="middle">grote leveranciers bieden het aan</text>
+<rect x="150" y="690" width="420" height="96" rx="18" fill="#e9f8ef" stroke="#bfe9cf" stroke-width="3"/>
+<text x="360.0" y="734.0" font-size="27" fill="#1f272e" font-weight="650" text-anchor="middle">Nieuwe laadpalen, ook thuis</text>
+<text x="360.0" y="768.0" font-size="22" fill="#4b5661" text-anchor="middle">met de norm ISO 15118-20</text>
+<text x="825.0" y="200.0" font-size="30" fill="#0a6a78" font-weight="650" text-anchor="middle">Later in 2027</text>
+<line x1="615" x2="1035" y1="218" y2="218" stroke="#0a6a78" stroke-width="4"/>
+<rect x="615" y="242" width="420" height="96" rx="18" fill="#e3f4f6" stroke="#b8e2e8" stroke-width="3"/>
+<text x="825.0" y="286.0" font-size="27" fill="#1f272e" font-weight="650" text-anchor="middle">18 februari</text>
+<text x="825.0" y="320.0" font-size="22" fill="#4b5661" text-anchor="middle">digitaal batterijpaspoort</text>
+<rect x="615" y="354" width="420" height="96" rx="18" fill="#e3f4f6" stroke="#b8e2e8" stroke-width="3"/>
+<text x="825.0" y="398.0" font-size="27" fill="#1f272e" font-weight="650" text-anchor="middle">11 december</text>
+<text x="825.0" y="432.0" font-size="22" fill="#4b5661" text-anchor="middle">Cyber Resilience Act volledig</text>
+<text x="1290.0" y="200.0" font-size="30" fill="#1f272e" font-weight="650" text-anchor="middle">1 januari 2028</text>
+<line x1="1080" x2="1500" y1="218" y2="218" stroke="#1f272e" stroke-width="4"/>
+<rect x="1080" y="242" width="420" height="96" rx="18" fill="#f3f7f5" stroke="#e3ebe8" stroke-width="3"/>
+<text x="1290.0" y="286.0" font-size="27" fill="#1f272e" font-weight="650" text-anchor="middle">Accijns elektriciteit</text>
+<text x="1290.0" y="320.0" font-size="22" fill="#4b5661" text-anchor="middle">daalt naar € 36,20 per MWh</text>
+<rect x="1080" y="354" width="420" height="96" rx="18" fill="#f3f7f5" stroke="#e3ebe8" stroke-width="3"/>
+<text x="1290.0" y="398.0" font-size="27" fill="#1f272e" font-weight="650" text-anchor="middle">Vlaamse taxshift</text>
+<text x="1290.0" y="432.0" font-size="22" fill="#4b5661" text-anchor="middle">geleidelijk van stroom naar gas</text>
+<rect x="1080" y="466" width="420" height="96" rx="18" fill="#f3f7f5" stroke="#e3ebe8" stroke-width="3"/>
+<text x="1290.0" y="510.0" font-size="27" fill="#1f272e" font-weight="650" text-anchor="middle">Exclusief nachttarief</text>
+<text x="1290.0" y="544.0" font-size="22" fill="#4b5661" text-anchor="middle">korting verdwijnt volledig</text>
+<text x="150.0" y="850.0" font-size="21" fill="#4b5661">Vereenvoudigd. Bedragen excl. btw. Bronnen: wet op de energienorm (via Selectra), Vlaamse Nutsregulator, FOD Economie,</text>
+<text x="150.0" y="878.0" font-size="21" fill="#4b5661">Energiedecreet, EU-verordeningen 2025/656, 2023/1542 en 2024/2847, Vlaamse Regering, Vlaanderen.be.</text>
+</svg>

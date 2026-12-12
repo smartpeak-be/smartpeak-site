@@ -1,0 +1,49 @@
+{
+  "page": "/artikels/wat-verandert-er-in-2027/",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Nieuw jaar",
+      "title": "Wat verandert er in 2027?",
+      "image": "/assets/img/grafieken/wat-verandert-2027.webp"
+    },
+    {
+      "type": "stat",
+      "title": "Accijns op elektriciteit vanaf 1 januari 2027",
+      "value": "€ 39,20",
+      "sub": "per MWh, exclusief btw. Was € 42,20. Bij 3.500 kWh per jaar scheelt dat zo'n € 11 met btw.",
+      "source": "Bron: wet op de energienorm, via Selectra. Berekening SmartPeak."
+    },
+    {
+      "type": "stat",
+      "title": "Nettarieven elektriciteit voor een gemiddeld gezin",
+      "value": "+7,6%",
+      "sub": "€ 498 in 2027 inclusief btw, € 35 meer dan in 2026. Ook het capaciteitstarief stijgt.",
+      "source": "Bron: Vlaamse Nutsregulator."
+    },
+    {
+      "type": "list",
+      "title": "Ook nieuw in 2027",
+      "items": [
+        "Vaste vergoeding pro rata: je betaalt enkel voor de dagen dat je klant bent.",
+        "Leveranciers met meer dan 50.000 afnamepunten moeten een dynamisch contract aanbieden.",
+        "18 februari: digitaal paspoort voor nieuwe thuisbatterijen."
+      ],
+      "source": "Bronnen: FOD Economie, Energiedecreet, EU-batterijverordening."
+    },
+    {
+      "type": "text",
+      "title": "Wat niet verandert",
+      "body": "Er is geen Vlaamse premie voor een thuisbatterij, en een nieuwe batterij meld je na de keuring nog altijd zelf aan bij Fluvius."
+    },
+    {
+      "type": "cta",
+      "title": "Alles op een rij",
+      "sub": "En wat je best nakijkt: je contract, je piek en je eigen zonnestroom.",
+      "url": "smartpeak.be/artikels"
+    }
+  ],
+  "facebook": "Wat verandert er op 1 januari aan je energiefactuur?\n\nDe accijns op elektriciteit daalt naar € 39,20 per MWh (exclusief btw). Voor een gezin dat 3.500 kWh van het net haalt, scheelt dat zo'n € 11 per jaar met btw. Daartegenover stijgen de nettarieven: volgens de Vlaamse Nutsregulator betaalt een gemiddeld gezin in 2027 € 498 aan nettarieven voor elektriciteit, € 35 of 7,6% meer dan in 2026.\n\nVolgens de FOD Economie rekent je leverancier de vaste vergoeding vanaf 1 januari enkel aan voor de dagen dat je klant bent, bij een vast en bij een variabel contract. Overstappen in de loop van het jaar kan dan minder kosten. En elke leverancier die meer dan 50.000 afnamepunten voor elektriciteit in Vlaanderen belevert, moet een dynamisch contract aanbieden.\n\nVanaf 18 februari moet elke nieuwe thuisbatterij een digitaal batterijpaspoort hebben.\n\nWat niet verandert: er is geen Vlaamse premie voor een thuisbatterij, en je meldt een nieuwe batterij nog altijd zelf aan bij Fluvius.\n\nLees meer: https://smartpeak.be/artikels/wat-verandert-er-in-2027/",
+  "instagram": "Wat verandert er in 2027 aan je energiefactuur?\n\nDe accijns op elektriciteit daalt naar € 39,20 per MWh, de nettarieven voor elektriciteit stijgen voor een gemiddeld gezin met 7,6%. De vaste vergoeding van je leverancier wordt pro rata, en grote leveranciers moeten een dynamisch contract aanbieden. Een Vlaamse premie voor een thuisbatterij is er ook in 2027 niet.\n\nAlles op een rij: link in bio (smartpeak.be/artikels).\n\n#energiefactuur #nettarieven #thuisbatterij #zonnepanelen #OostVlaanderen",
+  "first_comment": "Lees meer: https://smartpeak.be/artikels/wat-verandert-er-in-2027/"
+}
