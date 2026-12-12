@@ -1,0 +1,43 @@
+{
+  "page": "/fabels-en-feiten/",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Fabel of feit?",
+      "title": "Vier misverstanden over thuisbatterijen",
+      "sub": "Die we het vaakst horen, kort rechtgezet."
+    },
+    {
+      "type": "text",
+      "title": "\"Valt de stroom uit, dan heb ik mijn batterij nog.\"",
+      "body": "Niet vanzelf. Zonder back-upfunctie schakelt een thuisbatterij bij een stroompanne af, net als je zonnepanelen. Daarvoor heb je een noodstopcontact of een back-upschakeling nodig.",
+      "source": "Bron: Synergrid, technisch voorschrift C10/11."
+    },
+    {
+      "type": "text",
+      "title": "\"Met een batterij ben ik onafhankelijk van het net.\"",
+      "body": "Minder afhankelijk, niet onafhankelijk. In de winter blijf je stroom van het net nodig hebben, en je blijft nettarieven betalen, ook het capaciteitstarief."
+    },
+    {
+      "type": "text",
+      "title": "\"Hoe groter de batterij, hoe beter.\"",
+      "body": "Capaciteit die zelden vol raakt, betaal je zonder dat ze iets oplevert. Als vuistregel noemt de Vlaamse overheid 1 tot 1,5 kWh per kWp zonnepanelen.",
+      "source": "Bron: Vlaanderen.be, Thuisbatterij."
+    },
+    {
+      "type": "text",
+      "title": "\"Voor een thuisbatterij krijg je een premie.\"",
+      "body": "De Vlaamse premie is gestopt. Batterijen met een keuringsattest van na 31 maart 2023 komen niet meer in aanmerking, en het premieloket is definitief gesloten.",
+      "source": "Bron: Vlaanderen.be."
+    },
+    {
+      "type": "cta",
+      "title": "Nog meer fabels en feiten",
+      "sub": "Vijftien misverstanden, telkens met een bron.",
+      "url": "smartpeak.be/fabels-en-feiten"
+    }
+  ],
+  "facebook": "Als de stroom uitvalt, heb je toch nog je thuisbatterij? Niet vanzelf. Het is een van de misverstanden die we het vaakst horen.\n\nZonder back-upfunctie schakelt een thuisbatterij bij een stroompanne af, net als de omvormer van je zonnepanelen. Wil je stroom houden, dan heb je een noodstopcontact of een back-upschakeling nodig.\n\nOnafhankelijk van het net word je ook niet, wel minder afhankelijk. In de winter blijf je stroom van het net nodig hebben, en je blijft nettarieven betalen.\n\nEen grotere batterij is ook niet altijd beter. Capaciteit die zelden vol raakt, betaal je zonder dat ze iets oplevert. Als vuistregel noemt de Vlaamse overheid 1 tot 1,5 kWh per kWp zonnepanelen.\n\nEn een premie? De Vlaamse premie voor een thuisbatterij is gestopt.\n\nOp onze site zetten we vijftien van die misverstanden recht, telkens met een bron.\n\nLees meer: https://smartpeak.be/fabels-en-feiten/",
+  "instagram": "Fabel of feit: met een thuisbatterij heb je stroom bij een panne?\n\nNiet vanzelf. Zonder back-upfunctie schakelt je batterij af, net als je zonnepanelen. Onafhankelijk van het net word je ook niet, wel minder afhankelijk. En groter is niet altijd beter: capaciteit die zelden vol raakt, levert niets op.\n\nVijftien misverstanden, telkens met een bron: link in bio (smartpeak.be/fabels-en-feiten).\n\n#thuisbatterij #zonnepanelen #stroompanne #OostVlaanderen",
+  "first_comment": "Lees meer: https://smartpeak.be/fabels-en-feiten/"
+}

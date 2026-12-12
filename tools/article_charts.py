@@ -190,22 +190,22 @@ def grid_voltage_day():
 
 
 def battery_size_trend():
-    """Average capacity of newly connected home batteries in Flanders (Fluvius open data, via Solar Magazine)."""
-    bars = [("2024", 9.1, "± 9 kWh"), ("2025", 11.7, "± 11,7 kWh"), ("2026*", 21.0, "± 21 kWh")]
+    """Average capacity of newly registered home batteries in Flanders, January to August (Fluvius via Solar Magazine)."""
+    bars = [("januari – augustus 2025", 11.1, "11,1 kWh"), ("januari – augustus 2026", 7.6, "7,6 kWh")]
     x0, x1, ytop, ybot = 170, 1530, 190, 740
-    y_of = lambda v: ybot - (ybot - ytop) * v / 25
-    body = axes(x0, x1, y_of, [0, 5, 10, 15, 20, 25], " kWh")
+    y_of = lambda v: ybot - (ybot - ytop) * v / 15
+    body = axes(x0, x1, y_of, [0, 3, 6, 9, 12, 15], " kWh")
     slot = (x1 - x0) / len(bars)
     for i, (label, v, shown) in enumerate(bars):
-        bx = x0 + slot * i + slot * 0.25
-        bw = slot * 0.5
-        color = LEAF if label.startswith("2026") else INK
+        bx = x0 + slot * i + slot * 0.3
+        bw = slot * 0.4
+        color = LEAF if label.endswith("2026") else INK
         body += f'<rect x="{bx:.1f}" y="{y_of(v):.1f}" width="{bw:.1f}" height="{ybot - y_of(v):.1f}" rx="8" fill="{color}"/>\n'
         body += text(bx + bw / 2, y_of(v) - 18, shown, 30, INK, 650, "middle")
         body += text(bx + bw / 2, 790, label, 28, INK, 600, "middle")
-    body += text(150, 828, "* januari tot mei 2026, voorlopig. Gemiddelden op basis van cijfers van Fluvius via Solar Magazine (november 2026);", 22)
-    body += text(150, 856, "2024 is een eigen schatting.", 22)
-    return svg(body, "Nieuwe thuisbatterijen worden groter", "Gemiddelde opslagcapaciteit van nieuw aangesloten thuisbatterijen in Vlaanderen")
+    body += text(150, 850, "Gemiddelde opslag per nieuwe thuisbatterij (tot 25 kVA). Voorlopige cijfers: late registraties kunnen ze nog wijzigen.", 21)
+    body += text(150, 878, "Bron: Solar &amp; Storage Magazine, op basis van cijfers van Fluvius (december 2026).", 21)
+    return svg(body, "Nieuwe thuisbatterijen waren in 2026 gemiddeld kleiner", "Gemiddelde opslagcapaciteit van nieuwe thuisbatterijen in Vlaanderen, telkens over de eerste acht maanden")
 
 
 def zendure_mode_choice():
@@ -804,7 +804,7 @@ def premie_timeline():
     below = [
         (2021.0, 620, "1 januari 2021", "Geen terugdraaiende teller", "voor nieuwe zonnepanelen"),
         (2023.0, 720, "1 januari 2023", "Capaciteitstarief", "je maandpiek telt mee"),
-        (2026.85, 620, "begin november 2026", "195.288 thuisbatterijen", "geregistreerd in Vlaanderen"),
+        (2026.92, 620, "4 december 2026", "198.815 thuisbatterijen", "geregistreerd in Vlaanderen"),
     ]
     for yr, y, when, line1, line2 in above:
         x = x_of(yr)
