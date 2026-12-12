@@ -826,6 +826,40 @@ def premie_timeline():
     return svg(body, "De premie verdween, de batterij bleef", "Vlaamse premie voor een thuisbatterij en wat er intussen veranderde, 2019 tot 2026")
 
 
+
+def changes_2027():
+    """What changes in 2027 (and early 2028) for households with solar panels or a home battery."""
+    cols = [
+        ("1 januari 2027", LEAF_DEEP, "#e9f8ef", "#bfe9cf", [
+            ("Accijns elektriciteit", "daalt naar € 39,20 per MWh"),
+            ("Nettarieven elektriciteit", "gemiddeld gezin +7,6%"),
+            ("Vaste vergoeding", "pro rata, per dag dat je klant bent"),
+            ("Dynamisch contract", "grote leveranciers bieden het aan"),
+            ("Nieuwe laadpalen, ook thuis", "met de norm ISO 15118-20"),
+        ]),
+        ("Later in 2027", LAGOON_DEEP, "#e3f4f6", "#b8e2e8", [
+            ("18 februari", "digitaal batterijpaspoort"),
+            ("11 december", "Cyber Resilience Act volledig"),
+        ]),
+        ("1 januari 2028", INK, "#f3f7f5", LINE, [
+            ("Accijns elektriciteit", "daalt naar € 36,20 per MWh"),
+            ("Vlaamse taxshift", "geleidelijk van stroom naar gas"),
+            ("Exclusief nachttarief", "korting verdwijnt volledig"),
+        ]),
+    ]
+    body = ""
+    colw, gap, x0 = 420, 45, 150
+    for c, (head, color, fill, stroke, items) in enumerate(cols):
+        x = x0 + c * (colw + gap)
+        body += text(x + colw / 2, 200, head, 30, color, 650, "middle")
+        body += f'<line x1="{x}" x2="{x + colw}" y1="218" y2="218" stroke="{color}" stroke-width="4"/>\n'
+        for i, (label, sub) in enumerate(items):
+            body += box(x, 242 + i * 112, colw, 96, label, sub, fill, stroke, INK)
+    body += text(150, 850, "Vereenvoudigd. Bedragen excl. btw. Bronnen: wet op de energienorm (via Selectra), Vlaamse Nutsregulator, FOD Economie,", 21)
+    body += text(150, 878, "Energiedecreet, EU-verordeningen 2025/656, 2023/1542 en 2024/2847, Vlaamse Regering, Vlaanderen.be.", 21)
+    return svg(body, "Wat verandert er in 2027?", "Voor wie zonnepanelen, een thuisbatterij of een laadpaal heeft, in Vlaanderen")
+
+
 # --- Use case energiecontract na een batterij (kwartierdata van één woning, okt 2025 - sep 2026) ---
 CONTRACT_NOTE = "Berekening SmartPeak op kwartierwaarden van één woning (okt. 2025 – sep. 2026), Belpex-kwartierprijzen en tariefformules 2027."
 CONTRACT_NOTE2 = "Energiedeel + variabele netkosten per kWh, incl. 6% btw, zonder capaciteitstarief. Afgerond."
@@ -1229,6 +1263,7 @@ if __name__ == "__main__":
     write("frequentie-50-hz", frequency_50hz())
     write("batterij-netwerk-opties", battery_network_options())
     write("premie-thuisbatterij-tijdlijn", premie_timeline())
+    write("wat-verandert-2027", changes_2027())
     write("energiecontract-batterij-jaarkost", contract_bill_battery())
     write("energiecontract-batterij-sturing", contract_strategies())
     write("energiecontract-batterij-prijsniveau", contract_price_levels())
