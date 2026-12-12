@@ -115,7 +115,8 @@ def img_tag(src, alt="", sizes="(max-width: 760px) 100vw, 720px", eager=False, c
     return f'<img {" ".join(attrs)}>'
 
 
-def post_cards(posts, eager_first=False):
+def post_cards(posts, eager_first=False, strip_label=""):
+    """Article cards. With strip_label the list becomes a row that scrolls sideways on small screens."""
     cards = []
     for i, post in enumerate(posts):
         image = (img_tag(post["image"], sizes="(max-width: 700px) 100vw, 380px", eager=eager_first and i == 0)
@@ -127,7 +128,61 @@ def post_cards(posts, eager_first=False):
     <span>{esc(post["description"])}</span>
   </span></a>
 </li>''')
+    if strip_label:
+        return (f'<div class="post-strip" tabindex="0" role="region" aria-label="{esc(strip_label)}">'
+                '<ul class="post-cards">' + "\n".join(cards) + "</ul></div>")
     return '<ul class="post-cards">' + "\n".join(cards) + "</ul>"
+
+
+HOME_ARTICLES = 6  # newest articles in the carousel on the home page
+RELATED_ARTICLES = 6  # articles in "Lees ook" under an article
+STOPWORDS = set("""aan als bij dan dat de den der des die dit door een eens en er het hoe hun ik in is je jouw
+kan maar met na naar niet nog of om op over per te tot uit van voor wat wie wil zijn zo zou ook meer
+moet mijn welk welke waarom wanneer eigen thuisbatterij thuisbatterijen batterij smartpeak""".split())
+
+
+def linked_slugs(body):
+    """Slugs of the articles a body links to, in order of first appearance."""
+    seen = []
+    for slug in re.findall(r'href="/artikels/([\w-]+)/', body):
+        if slug not in seen:
+            seen.append(slug)
+    return seen
+
+
+def topic_words(post):
+    text = html.unescape(f'{post["title"]} {post["description"]}').lower()
+    return {w for w in re.findall(r"[a-zà-ÿ0-9]{4,}", text) if w not in STOPWORDS}
+
+
+def related_posts(post, posts, limit=RELATED_ARTICLES):
+    """Articles to read next, most relevant first: the ones named in "related" in the meta block,
+    then the ones the text links to (in reading order), then articles that link here or share
+    topic words, newest first on a tie."""
+    by_slug = {p["slug"]: p for p in posts}
+    picked = []
+    for slug in post.get("related", []) + linked_slugs(post["body"]):
+        if slug in by_slug and slug != post["slug"] and by_slug[slug] not in picked:
+            picked.append(by_slug[slug])
+    words = topic_words(post)
+    rest = [p for p in posts if p is not post and p not in picked]
+    score = {p["slug"]: len(words & topic_words(p)) + 2 * (post["slug"] in linked_slugs(p["body"]))
+             for p in rest}
+    rest.sort(key=lambda p: (score[p["slug"]], p["date"]), reverse=True)
+    return (picked + rest)[:limit]
+
+
+def related_block(post, posts):
+    related = related_posts(post, posts)
+    if not related:
+        return ""
+    return f'''<section class="related-posts" aria-labelledby="lees-ook">
+  <div class="wrap">
+    <h2 id="lees-ook">Lees ook</h2>
+    {post_cards(related, strip_label="Gerelateerde artikels")}
+    <p class="more-link"><a class="button button-ghost" href="/artikels/">Alle artikels</a></p>
+  </div>
+</section>'''
 
 
 FAQ_FILE = ROOT / "content" / "faq.json"
@@ -392,6 +447,7 @@ def tokens(posts, realisaties, sections, reviews):
         "phone_href": esc(SITE["phone_href"]),
         "article_list": post_cards(posts, eager_first=True),
         "article_list_recent": post_cards(posts[:3]),
+        "article_list_home": post_cards(posts[:HOME_ARTICLES], strip_label="Nieuwste artikels"),
         "realisaties": realisatie_cards(realisaties, eager_first=True),
         "faq": faq_block(load_faq()),
         **{f"realisaties_{brand}": brand_realisaties(realisaties, brand)
@@ -648,7 +704,7 @@ def read_time(body):
     return f'<span class="read-time">{CLOCK}{minutes} min leestijd</span>'
 
 
-def post_page(post, cta):
+def post_page(post, cta, posts):
     modified = post.get("modified")
     updated = (f', bijgewerkt op <time datetime="{modified}">{dutch_date(modified)}</time>'
                if modified and modified != post["date"] else "")
@@ -656,7 +712,7 @@ def post_page(post, cta):
               f'<time datetime="{post["date"]}">{dutch_date(post["date"])}</time>{updated}'
               + (f' <span aria-hidden="true">/</span> door {esc(author_of(post)["name"])}' if author_of(post) else "")
               + f' <span aria-hidden="true">/</span> {read_time(post["body"])}</p>')
-    return article(post, post["body"], kicker) + author_box(post) + cta
+    return article(post, post["body"], kicker) + author_box(post) + related_block(post, posts) + cta
 
 
 def redirect_page(target):
@@ -740,7 +796,7 @@ def main():
         paths.append(meta["path"])
 
     for post in posts:
-        write_page(post["path"], render(post, post_page(post, cta), titles))
+        write_page(post["path"], render(post, post_page(post, cta, posts), titles))
         paths.append(post["path"])
 
     redirects = dict(SITE["redirects"])

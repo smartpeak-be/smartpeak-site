@@ -169,3 +169,31 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", () => closeAll());
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeAll(); });
 });
+
+// Article carousels: previous/next buttons for a .post-strip that has more cards than fit. Scrolling,
+// swiping and the keyboard keep working without them; nothing moves on its own.
+document.addEventListener("DOMContentLoaded", () => {
+  const arrow = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  document.querySelectorAll(".post-strip").forEach((strip) => {
+    const controls = document.createElement("div");
+    controls.className = "strip-controls";
+    controls.innerHTML =
+      `<button type="button" aria-label="Vorige artikels">${arrow("M15 6l-6 6 6 6")}</button>` +
+      `<button type="button" aria-label="Volgende artikels">${arrow("M9 6l6 6-6 6")}</button>`;
+    const [prev, next] = controls.querySelectorAll("button");
+    strip.before(controls);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = (dir) => strip.scrollBy({ left: dir * strip.clientWidth * 0.9, behavior: reduce ? "auto" : "smooth" });
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    const update = () => {
+      const max = strip.scrollWidth - strip.clientWidth;
+      controls.hidden = max <= 2;
+      prev.disabled = strip.scrollLeft <= 2;
+      next.disabled = strip.scrollLeft >= max - 2;
+    };
+    strip.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+});
