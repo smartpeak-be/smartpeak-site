@@ -53,5 +53,7 @@
   {"slug": "sociaal-tarief", "term": "Sociaal tarief", "uitleg": "Een voordeliger prijs voor elektriciteit en aardgas, berekend door de CREG, voor gezinnen met bepaalde uitkeringen of een bepaald statuut. Je krijgt het meestal automatisch."},
   {"slug": "driefasig", "term": "Driefasige aansluiting", "uitleg": "Een aansluiting met drie fasen in plaats van één. In België bestaan er twee soorten: 3×400 V met nulgeleider en het oudere 3×230 V zonder nulgeleider."},
   {"slug": "zelfverbruik", "term": "Zelfverbruik", "uitleg": "Het deel van je zonnestroom dat je zelf gebruikt, rechtstreeks of via een batterij, in plaats van het op het net te zetten. Meestal uitgedrukt in procent van je productie."},
-  {"slug": "energiehuis", "term": "Energiehuis", "uitleg": "Het energieloket van je gemeente of regio, voor advies over energie en renoveren en over premies en leningen."}
+  {"slug": "energiehuis", "term": "Energiehuis", "uitleg": "Het energieloket van je gemeente of regio, voor advies over energie en renoveren en over premies en leningen."},
+  {"slug": "ashoogte", "term": "Ashoogte", "uitleg": "De hoogte van het midden van de rotor van een windturbine boven de grond. De wieken reiken dus nog hoger."},
+  {"slug": "nominaal-vermogen", "term": "Nominaal vermogen", "uitleg": "Het vermogen dat de fabrikant opgeeft als normaal maximum van een toestel. Een windturbine haalt het pas bij een bepaalde windsnelheid, de nominale windsnelheid, die in de datasheet staat."}
 ]

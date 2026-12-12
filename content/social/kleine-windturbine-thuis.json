@@ -1,0 +1,57 @@
+{
+  "page": "/artikels/kleine-windturbine-thuis/",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Windmolen thuis",
+      "title": "Een windmolen op je dak: slim of zonde van je geld?",
+      "image": "/assets/img/grafieken/windturbine-windsnelheid-vermogen.webp"
+    },
+    {
+      "type": "text",
+      "title": "Altijd een vergunning",
+      "body": "Voor elke windturbine heb je in Vlaanderen een omgevingsvergunning nodig, ook voor een klein model op je dak. Vraag eerst bij je gemeente hoe zij erover denken.",
+      "source": "Bron: Vlaanderen.be, Windenergie."
+    },
+    {
+      "type": "stat",
+      "title": "Halve wind geeft",
+      "value": "⅛",
+      "sub": "van het vermogen. Het vermogen stijgt met de derde macht van de windsnelheid, en in grote delen van Vlaanderen waait het gemiddeld maar 2,5 à 3 m/s.",
+      "source": "Bron: Departement Landbouw en Visserij (Enerpedia)."
+    },
+    {
+      "type": "stat",
+      "title": "Minder dan aangekondigd in Wallonië",
+      "value": "tot 4×",
+      "sub": "Bijvoorbeeld 10.000 kWh per jaar in plaats van de beloofde 40.000 kWh.",
+      "source": "Bron: Renouvelle, Petit éolien, grands soucis (2022)."
+    },
+    {
+      "type": "list",
+      "title": "Al zonnepanelen? Let dan op",
+      "items": [
+        "Zon en wind tellen samen voor de grens van een kleine installatie: 5 kVA eenfasig of 10 kVA driefasig.",
+        "De omvormer van de turbine moet aan C10/11 voldoen.",
+        "Keuren en aanmelden bij Fluvius, zoals bij zonnepanelen."
+      ],
+      "source": "Bron: Synergrid, FAQ C10/11; Fluvius."
+    },
+    {
+      "type": "text",
+      "title": "Wanneer kan het wel?",
+      "body": "Op een open, winderige plek zoals een boerderij in de polder, op een hoge mast, met veel verbruik ook 's nachts. Voor een gewone woning zijn zonnepanelen meestal de betere keuze."
+    },
+    {
+      "type": "cta",
+      "title": "Lees het hele artikel",
+      "sub": "Vergunning, aansluiting, wat metingen tonen en wat het kost, met alle bronnen.",
+      "url": "smartpeak.be/artikels"
+    }
+  ],
+  "facebook": "Een windmolen op je dak of in de tuin: slim idee of zonde van je geld?\n\nWe krijgen de vraag geregeld. Het mag, maar in Vlaanderen heb je voor elke windturbine een omgevingsvergunning nodig, ook voor een klein model op je dak.\n\nDe grootste ontgoocheling zit in de opbrengst. Het vermogen van een windturbine stijgt met de derde macht van de windsnelheid: halve wind geeft een achtste van het vermogen. Gebouwen en bomen breken de wind, en volgens de Vlaamse overheid is een kleine turbine pas zinvol als de plaatselijke wind sterk genoeg is. Volgens Renouvelle leveren kleine windturbines in Wallonië tot 4 keer minder dan aangekondigd.\n\nHeb je al zonnepanelen? Dan tellen zon en wind samen voor de grens van een kleine productie-installatie (5 kVA eenfasig, 10 kVA driefasig), en moet ook de omvormer van de turbine aan de regels van Synergrid voldoen.\n\nWe zetten alles op een rij: vergunning, aansluiting, wat metingen tonen en wanneer het wel zinvol kan zijn.\n\nLees meer: https://smartpeak.be/artikels/kleine-windturbine-thuis/",
+  "instagram": "Een windmolen op je dak: slim idee of zonde van je geld?\n\nVoor elke windturbine heb je in Vlaanderen een omgevingsvergunning nodig, ook voor een klein model. En de opbrengst valt vaak tegen: halve wind geeft maar een achtste van het vermogen, en in grote delen van Vlaanderen waait het gemiddeld maar 2,5 à 3 m/s. Volgens Renouvelle leveren kleine windturbines in Wallonië tot 4 keer minder dan aangekondigd.\n\nAl zonnepanelen? Zon en wind tellen samen voor de grens van een kleine productie-installatie (5 kVA eenfasig, 10 kVA driefasig).\n\nAlles over vergunning, aansluiting en opbrengst: link in bio (smartpeak.be/artikels).\n\n#windmolen #windturbine #zonnepanelen #thuisbatterij #OostVlaanderen",
+  "tiktok_title": "Een windmolen op je dak: slim of zonde?",
+  "tiktok": "Een windmolen op je dak: slim idee of zonde van je geld? In Vlaanderen heb je altijd een omgevingsvergunning nodig, en halve wind geeft maar een achtste van het vermogen. In grote delen van Vlaanderen waait het gemiddeld maar 2,5 à 3 m/s. Meer uitleg op smartpeak.be. #windmolen #windturbine #zonnepanelen #energie",
+  "first_comment": "Lees meer: https://smartpeak.be/artikels/kleine-windturbine-thuis/"
+}

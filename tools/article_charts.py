@@ -1230,6 +1230,35 @@ def neo_vs_classic():
                "Vereenvoudigd: de onderdelen van een systeem met back-up voor de hele woning")
 
 
+def wind_cube():
+    """Power of an illustrative small turbine (3 m rotor, Cp 0.30) at constant wind speeds: P = 0.5 * rho * A * v^3 * Cp."""
+    k = 0.5 * 1.225 * math.pi * 1.5 ** 2 * 0.30
+    speeds = [3, 4, 5, 6, 8, 10, 12]
+    x0, x1, ytop, ybot = 200, 1530, 210, 740
+    y_of = lambda v: ybot - (ybot - ytop) * v / 2500
+    body = axes(x0, x1, y_of, [0, 500, 1000, 1500, 2000, 2500], " W")
+    slot = (x1 - x0) / len(speeds)
+    band_x0, band_x1 = x0, x0 + slot * 4
+    body += f'<rect x="{band_x0:.1f}" y="{ytop}" width="{band_x1 - band_x0:.1f}" height="{ybot - ytop}" fill="#e9f8ef" opacity="0.7"/>\n'
+    body += text((band_x0 + band_x1) / 2, ytop + 36, "gemiddelde wind in Vlaanderen:", 24, LEAF_DEEP, 650, "middle")
+    body += text((band_x0 + band_x1) / 2, ytop + 68, "van 2,5 à 3 m/s in delen van Limburg tot 6 à 7 m/s aan de kust", 23, LEAF_DEEP, None, "middle")
+    for i, v in enumerate(speeds):
+        watt = k * v ** 3
+        bx = x0 + slot * i + slot * 0.22
+        bw = slot * 0.56
+        color = INK if v >= 8 else LAGOON_DEEP
+        body += f'<rect x="{bx:.1f}" y="{y_of(watt):.1f}" width="{bw:.1f}" height="{ybot - y_of(watt):.1f}" rx="8" fill="{color}"/>\n'
+        shown = f"{watt / 1000:.1f} kW".replace(".", ",") if watt >= 1000 else f"{round(watt / 5) * 5:.0f} W"
+        body += text(bx + bw / 2, y_of(watt) - 16, shown, 28, INK, 650, "middle")
+        body += text(bx + bw / 2, 785, f"{v} m/s", 27, INK, 600, "middle")
+    body += text(x0 + slot * 5.5, y_of(2244) + 40, "zo'n gemiddelde haalt", 23, SOFT, None, "middle")
+    body += text(x0 + slot * 5.5, y_of(2244) + 70, "geen plek in Vlaanderen", 23, SOFT, None, "middle")
+    body += text(150, 840, "Vereenvoudigde berekening, geen bestaand model: ½ × luchtdichtheid × rotoroppervlak × windsnelheid³ × 0,30.", 21)
+    body += text(150, 870, "Windsnelheden: Departement Landbouw en Visserij (Enerpedia). Het gemiddelde zegt weinig: de wind wisselt voortdurend.", 21)
+    return svg(body, "Halve wind, een achtste van het vermogen",
+               "Wat een kleine windturbine met een rotor van 3 meter levert bij een constante wind")
+
+
 def write(name, content):
     (OUT / f"{name}.svg").write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -1275,3 +1304,4 @@ if __name__ == "__main__":
     write("nettarieven-gezin-2025-2027", grid_tariffs_household())
     write("sigenstor-neo-eenfasig-5kva", neo_single_phase_5kva())
     write("sigenstor-neo-opbouw", neo_vs_classic())
+    write("windturbine-windsnelheid-vermogen", wind_cube())
