@@ -11,7 +11,7 @@ Deze pagina's zijn eerder gecontroleerd. Hergebruik hun bronnen in plaats van op
 | Vast, variabel en dynamisch contract, negatieve prijzen | `content/artikels/vast-variabel-dynamisch-contract-thuisbatterij.html` |
 | AC-, DC- en bidirectioneel laden, ISO 15118-20 | `content/artikels/elektrische-wagen-thuisbatterij-laden.html`, `pages/oplossingen/sigen-laden.html` |
 | Bebat, registratie, milieubijdrage | `content/artikels/bebat-thuisbatterij-registratie.html` |
-| Batterijgrootte, cijfers van Fluvius over thuisbatterijen (stand 5 november 2026) | `content/artikels/hoe-groot-moet-mijn-thuisbatterij-zijn.html`, `content/artikels/waarom-thuisbatterijen-groter-worden.html` |
+| Batterijgrootte, cijfers van Fluvius over thuisbatterijen (stand 4 december 2026, Solar & Storage Magazine i45513; het gemiddelde van 21 kWh van begin november is achterhaald) | `content/artikels/hoe-groot-moet-mijn-thuisbatterij-zijn.html`, `content/artikels/waarom-thuisbatterijen-groter-worden.html` |
 | Injectie, overtollige zonnestroom, omvormergedrag | `content/artikels/wat-gebeurt-overtollige-zonne-energie.html`, `content/artikels/omvormer-overtollige-stroom.html` |
 | Netfrequentie | `content/artikels/wat-betekent-50-hz.html` |
 | SigenStor: specificaties, C10/26-lijst, 5 kVA eenfasig | `pages/oplossingen/sigenergy-sigenstor.html` |

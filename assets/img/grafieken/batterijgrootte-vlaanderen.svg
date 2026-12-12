@@ -20,5 +20,6 @@
 <rect x="1054.0" y="461.3" width="272.0" height="278.7" rx="8" fill="#17c15c"/>
 <text x="1190.0" y="443.3" font-size="30" fill="#1f272e" font-weight="650" text-anchor="middle">7,6 kWh</text>
 <text x="1190.0" y="790.0" font-size="28" fill="#1f272e" font-weight="600" text-anchor="middle">januari – augustus 2026</text>
-<text x="150.0" y="850.0" font-size="21" fill="#4b5661">Gemiddelde opslag per nieuw geregistreerde thuisbatterij. Bron: Solar &amp; Storage Magazine, op basis van cijfers van Fluvius (december 2026).</text>
+<text x="150.0" y="850.0" font-size="21" fill="#4b5661">Gemiddelde opslag per nieuwe thuisbatterij (tot 25 kVA). Voorlopige cijfers: late registraties kunnen ze nog wijzigen.</text>
+<text x="150.0" y="878.0" font-size="21" fill="#4b5661">Bron: Solar &amp; Storage Magazine, op basis van cijfers van Fluvius (december 2026).</text>
 </svg>

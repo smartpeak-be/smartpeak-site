@@ -203,7 +203,8 @@ def battery_size_trend():
         body += f'<rect x="{bx:.1f}" y="{y_of(v):.1f}" width="{bw:.1f}" height="{ybot - y_of(v):.1f}" rx="8" fill="{color}"/>\n'
         body += text(bx + bw / 2, y_of(v) - 18, shown, 30, INK, 650, "middle")
         body += text(bx + bw / 2, 790, label, 28, INK, 600, "middle")
-    body += text(150, 850, "Gemiddelde opslag per nieuw geregistreerde thuisbatterij. Bron: Solar &amp; Storage Magazine, op basis van cijfers van Fluvius (december 2026).", 21)
+    body += text(150, 850, "Gemiddelde opslag per nieuwe thuisbatterij (tot 25 kVA). Voorlopige cijfers: late registraties kunnen ze nog wijzigen.", 21)
+    body += text(150, 878, "Bron: Solar &amp; Storage Magazine, op basis van cijfers van Fluvius (december 2026).", 21)
     return svg(body, "Nieuwe thuisbatterijen waren in 2026 gemiddeld kleiner", "Gemiddelde opslagcapaciteit van nieuwe thuisbatterijen in Vlaanderen, telkens over de eerste acht maanden")
 
 
