@@ -1,0 +1,40 @@
+name: Check CSV upload changes
+on:
+  pull_request:
+    paths:
+      - "pages/contact.html"
+      - "assets/js/contact-form.js"
+      - "assets/js/contact-lead.js"
+      - "tools/test_contact_lead.mjs"
+      - ".github/workflows/test-csv-upload-pr.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and verify website
+        run: |
+          python3 build.py
+          python3 tools/check_site.py
+      - name: Check contact and analysis against matching ROI rules
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          # For coordinated changes in both repositories, test the matching
+          # branch if it exists. Otherwise test the published calculator rules.
+          remote=https://github.com/smartpeak-be/battery-roi-tool
+          ref=gh-pages
+          if git ls-remote --exit-code --heads "$remote" "refs/heads/$HEAD_BRANCH" >/dev/null 2>&1; then
+            ref="$HEAD_BRANCH"
+          fi
+          git clone --depth 1 --branch "$ref" "$remote" /tmp/roi
+          echo '{"firestore":{"rules":"roi/firestore.rules"},"emulators":{"firestore":{"port":8080}}}' > /tmp/firebase.json
+          cd /tmp
+          ROI_DIR=/tmp/roi npx -y firebase-tools@13 emulators:exec --only firestore --project demo-smartpeak "node $GITHUB_WORKSPACE/tools/test_contact_lead.mjs && node $GITHUB_WORKSPACE/tools/test_analysis_lead.mjs"
