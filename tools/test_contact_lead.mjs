@@ -41,14 +41,30 @@ assert.match(mail.message.mapValue.fields.subject.stringValue, /^Nieuwe contacta
 
 // Quarter-hour uploads were previously rejected by the rules. Check data and
 // access using the same parser as the calculator, without a real customer file.
-const quarterCsv = "Van (datum);Van (tijdstip);Tot (datum);Tot (tijdstip);Register;Volume\n01-12-2026;00:00;01-12-2026;00:15;Afname;0,25\n01-12-2026;00:00;01-12-2026;00:15;Injectie;0,1";
+// Match the size and period of the reported issue, without customer data.
+const rows = ["EAN-code;Meter;Metertype;Register;Volume;Eenheid;Van (datum);Van (tijdstip);Tot (datum);Tot (tijdstip);Geldig sinds"];
+const pad = n => String(n).padStart(2, "0");
+const date = d => `${pad(d.getUTCDate())}-${pad(d.getUTCMonth() + 1)}-${d.getUTCFullYear()}`;
+const time = slot => `${pad(Math.floor(slot / 4) % 24)}:${pad(slot % 4 * 15)}`;
+for (let day = 0; day < 409; day++) {
+  const start = new Date(Date.UTC(2025, 10, 3 + day));
+  const next = new Date(Date.UTC(2025, 10, 4 + day));
+  for (let slot = 0; slot < 96; slot++) {
+    const period = `;kWh;${date(start)};${time(slot)};${date(slot === 95 ? next : start)};${time(slot + 1)};01-01-2020`;
+    const meta = '="TEST_ONLY";="METER_TEST_00000000000000000000000000000000000000";Digitaal';
+    rows.push(`${meta};Afname;0,125${period}`, `${meta};Injectie;0,250${period}`);
+  }
+}
+const quarterCsv = rows.join("\n");
 const csvData = await prepareContactCsv(new File([quarterCsv], "fluvius.csv"), extractCsvForStorage);
 const withCsvId = await submitContactLead(form, { baseUrl, csvData });
 const withCsv = await read(`leads/${withCsvId}`);
 assert.equal(withCsv.status.stringValue, "hot_lead");
 assert.equal(withCsv.csvDataGranularity.stringValue, "quarter");
-assert.equal(withCsv.csvDailyCompact.mapValue.fields.afname.arrayValue.values[0].doubleValue, 0.25);
-assert.equal(withCsv.csvQuarterCompact.mapValue.fields.whBase64.stringValue.length, 512);
+assert.equal(withCsv.csvDailyCompact.mapValue.fields.afname.arrayValue.values[0].integerValue, "12");
+assert.equal(withCsv.csvDailyCompact.mapValue.fields.afname.arrayValue.values.length, 409);
+assert.ok(!JSON.stringify(withCsv).includes("TEST_ONLY"), "meter identifiers are not stored");
+assert.equal(withCsv.csvQuarterCompact.mapValue.fields.whBase64.stringValue.length, 409 * 512);
 assert.equal(withCsv.contactOnly.booleanValue, true);
 assert.equal((await fetch(`${baseUrl}/leads/${withCsvId}`)).status, 403, "contact data must not be public");
 assert.match((await read(`mail/lead_contact_${withCsvId}`)).message.mapValue.fields.html.stringValue, /CSV verwerkt/);
