@@ -1,4 +1,4 @@
-import { submitContactLead } from "./contact-lead.js";
+import { submitContactLead, prepareContactCsv } from "./contact-lead.js";
 
 const form = document.getElementById("contactformulier");
 
@@ -44,6 +44,21 @@ if (form) {
   preselectSubject();
   prefillMessage();
 
+  const csvInput = form.elements.csv;
+  const csvStatus = document.getElementById("cf-csv-status");
+  const csvClear = document.getElementById("cf-csv-clear");
+  csvInput?.addEventListener("change", () => {
+    const file = csvInput.files[0];
+    csvStatus.textContent = file ? `Geselecteerd: ${file.name}` : "";
+    csvClear.hidden = !file;
+  });
+  csvClear?.addEventListener("click", () => {
+    csvInput.value = "";
+    csvStatus.textContent = "";
+    csvClear.hidden = true;
+    csvInput.focus();
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -57,7 +72,26 @@ if (form) {
     button.disabled = true;
     button.textContent = "Versturen…";
     try {
-      await submitContactLead(data);
+      let csvData = null;
+      const csvFile = csvInput?.files[0];
+      if (csvFile) {
+        csvInput.disabled = true;
+        csvClear.disabled = true;
+        csvStatus.textContent = "CSV-bestand verwerken…";
+        try {
+          csvData = await prepareContactCsv(csvFile);
+          csvStatus.textContent = "Verbruiksgegevens klaar om te versturen.";
+        } catch (error) {
+          csvStatus.textContent = error?.message || "CSV kon niet worden verwerkt. Kies een ander bestand of verwijder het.";
+          csvInput.disabled = false;
+          csvClear.disabled = false;
+          button.disabled = false;
+          button.textContent = "Verstuur";
+          csvInput.focus();
+          return;
+        }
+      }
+      await submitContactLead(data, { csvData });
       form.querySelectorAll(".field, .form-actions, .form-note").forEach((el) => { el.hidden = true; });
       setStatus("ok", `<strong>Bedankt, ${data.name.split(" ")[0].replace(/[<>&]/g, "")}.</strong> We hebben je bericht goed ontvangen en nemen zo snel mogelijk contact met je op.`);
       form.querySelector(".form-status").focus();
@@ -66,6 +100,8 @@ if (form) {
       console.warn("Contactformulier versturen mislukt", error);
       const mail = encodeURIComponent(data.subject);
       setStatus("error", `Je bericht kon niet verstuurd worden. Probeer het opnieuw, of mail ons rechtstreeks op <a href="mailto:info@smartpeak.be?subject=${mail}">info@smartpeak.be</a>.`);
+      if (csvInput) csvInput.disabled = false;
+      if (csvClear) csvClear.disabled = false;
       button.disabled = false;
       button.textContent = "Verstuur";
     }
