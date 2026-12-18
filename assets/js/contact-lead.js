@@ -12,6 +12,44 @@ const RESULT_TTL_DAYS = 30;
 
 const str = (value) => ({ stringValue: String(value) });
 
+export const MAX_CONTACT_CSV_BYTES = 32 * 1024 * 1024;
+const MAX_QUARTER_DAYS = 1500;
+const MAX_DAILY_DAYS = 3660;
+
+// Reuse the same parser as the working project-edit flow. Load it only when
+// a visitor chooses a file; keep ordinary contact requests independent of it.
+export async function prepareContactCsv(file, parse) {
+  if (!file || !file.name) return null;
+  if (!/\.csv$/i.test(file.name)) throw new Error("Kies een CSV-bestand van Mijn Fluvius.");
+  if (!file.size) throw new Error("Het CSV-bestand is leeg.");
+  if (file.size > MAX_CONTACT_CSV_BYTES) throw new Error("Het CSV-bestand is groter dan 32 MB. Kies een kortere periode.");
+  const extract = parse || (await import("https://smartpeak-be.github.io/battery-roi-tool/assets/js/csv.js")).extractCsvForStorage;
+  const data = extract(await file.text());
+  if (data.dailyCompact.afname.length > MAX_DAILY_DAYS || (data.quarterCompact?.days || 0) > MAX_QUARTER_DAYS) {
+    throw new Error("De export bevat te veel meetdagen. Kies een kortere periode (bijvoorbeeld één jaar).");
+  }
+  // Don't put EAN, meter number or the raw CSV in the public-facing lead system.
+  return {
+    csvDailyCompact: data.dailyCompact,
+    csvQuarterCompact: data.quarterCompact || null,
+    csvDataGranularity: data.dataGranularity || "daily",
+  };
+}
+
+function firestoreValue(value) {
+  if (value === null) return { nullValue: null };
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) throw new Error("Ongeldige meetwaarde in het CSV-bestand.");
+    return Number.isSafeInteger(value) ? { integerValue: String(value) } : { doubleValue: value };
+  }
+  if (typeof value === "string") return str(value);
+  if (Array.isArray(value)) return { arrayValue: { values: value.map(firestoreValue) } };
+  if (typeof value === "object") return { mapValue: { fields: Object.fromEntries(
+    Object.entries(value).map(([key, val]) => [key, firestoreValue(val)])
+  ) } };
+  throw new Error("Ongeldige CSV-gegevens.");
+}
+
 function documentRoot(baseUrl) {
   const marker = "/documents";
   return baseUrl.slice(baseUrl.indexOf("/projects/") + 1, baseUrl.indexOf(marker) + marker.length);
@@ -47,7 +85,7 @@ export function buildNotes(form) {
   return lines.join("\n").slice(0, 2000);
 }
 
-function mailHtml(form, leadId) {
+function mailHtml(form, leadId, csvData) {
   const row = (label, value) => value
     ? `<tr><td style="padding:4px 12px 4px 0;color:#6b7a8d;white-space:nowrap;vertical-align:top">${label}</td>` +
       `<td style="padding:4px 0">${value}</td></tr>`
@@ -67,6 +105,7 @@ ${row("Postcode", escapeHtml(form.postcode))}
 ${row("Zonnepanelen", escapeHtml(form.solar))}
 ${row("Onderwerp", escapeHtml(form.subject))}
 ${row("Vanaf pagina", escapeHtml(form.source))}
+${row("Verbruiksgegevens", csvData ? "CSV verwerkt – beschikbaar bij de lead in het dashboard." : "")}
 </table>
 <div style="white-space:pre-wrap;background:#f3f7f5;border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.5">${escapeHtml(form.message)}</div>
 <p style="margin:20px 0 0;color:#6b7a8d;font-size:13px">De aanvraag staat als hot lead in het dashboard (lead-id ${escapeHtml(leadId)}).</p>
@@ -84,7 +123,7 @@ async function commit(fetchImpl, baseUrl, writes) {
   }
 }
 
-export async function submitContactLead(form, { baseUrl = FIRESTORE_URL, fetchImpl = fetch } = {}) {
+export async function submitContactLead(form, { baseUrl = FIRESTORE_URL, fetchImpl = fetch, csvData = null } = {}) {
   const root = documentRoot(baseUrl);
   const leadId = randomId();
   const leadName = `${root}/leads/${leadId}`;
@@ -97,6 +136,10 @@ export async function submitContactLead(form, { baseUrl = FIRESTORE_URL, fetchIm
         customerName: str(oneLine(form.name, 120)),
         email: str(String(form.email).trim()),
         notes: str(buildNotes(form)),
+        ...(csvData ? {
+          contactOnly: { booleanValue: true },
+          ...Object.fromEntries(Object.entries(csvData).map(([key, value]) => [key, firestoreValue(value)])),
+        } : {}),
         status: str("cold_lead"),
         hotLeadAt: { nullValue: null },
         deletedAt: { nullValue: null },
@@ -124,7 +167,7 @@ export async function submitContactLead(form, { baseUrl = FIRESTORE_URL, fetchIm
           to: { arrayValue: { values: NOTIFY.map(str) } },
           message: { mapValue: { fields: {
             subject: str(subject.slice(0, 200)),
-            html: str(mailHtml(form, leadId)),
+            html: str(mailHtml(form, leadId, csvData)),
           } } },
         },
       },

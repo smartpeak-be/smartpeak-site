@@ -59,6 +59,13 @@
         <label for="cf-message">Bericht</label>
         <textarea id="cf-message" name="message" rows="6" required maxlength="1500" placeholder="Bijvoorbeeld: welke omvormer en zonnepanelen je hebt, en wat je plant (laadpaal, warmtepomp, ...)"></textarea>
       </div>
+      <div class="field">
+        <label for="cf-csv">Verbruiksgegevens (Mijn Fluvius CSV) <span class="optional">(optioneel)</span></label>
+        <input id="cf-csv" name="csv" type="file" accept=".csv,text/csv,text/comma-separated-values,application/vnd.ms-excel,text/plain,application/octet-stream" aria-describedby="cf-csv-help cf-csv-status">
+        <p id="cf-csv-help" class="form-note">Voeg je originele CSV-export toe (dag- of kwartierwaarden, maximaal 32 MB). Je kan het formulier ook zonder bestand versturen.</p>
+        <p id="cf-csv-status" role="status" aria-live="polite"></p>
+        <button id="cf-csv-clear" class="button button-small" type="button" hidden>Bestand verwijderen</button>
+      </div>
       <div class="field field-hidden" aria-hidden="true">
         <label for="cf-website">Laat dit veld leeg</label>
         <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
