@@ -1259,6 +1259,30 @@ def wind_cube():
                "Wat een kleine windturbine met een rotor van 3 meter levert bij een constante wind")
 
 
+def gateway_homemini_scale():
+    """HomePro TP and both HomeMini versions drawn to the same scale (fronts, W x H in mm)."""
+    k, base = 0.86, 790
+    body = ""
+
+    def device(cx, w, h, fill):
+        return (f'<rect x="{cx - w * k / 2:.1f}" y="{base - h * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'rx="{8 if h > 200 else 4}" fill="{fill}"/>\n')
+
+    body += f'<line x1="150" x2="1450" y1="{base}" y2="{base}" stroke="{LINE}" stroke-width="4"/>\n'
+    body += device(370, 450, 695, LAGOON_DEEP)
+    body += text(370, 480, "Gateway HomePro", 32, "#ffffff", 650, "middle")
+    body += text(370, 522, "driefasig", 26, "#ffffff", None, "middle")
+    body += text(370, 564, "45 × 69,5 cm", 26, "#ffffff", None, "middle")
+    for cx, w, name, size, mods in ((830, 127, "HomeMini driefasig", "12,7 × 10,2 cm", "ongeveer 7 modules"),
+                                    (1240, 90, "HomeMini eenfasig", "9 × 10,2 cm", "ongeveer 5 modules")):
+        body += device(cx, w, 102, LEAF)
+        body += text(cx, base - 220, name, 32, INK, 650, "middle")
+        body += text(cx, base - 178, size, 26, SOFT, None, "middle")
+        body += text(cx, base - 138, mods, 26, LEAF_DEEP, 600, "middle")
+    body += text(150, 850, "Vooraanzicht, breedte × hoogte, op dezelfde schaal. 1 module = 18 mm. Bron: Sigenergy (december 2026).", 23)
+    return svg(body, "Van wandkast naar zekeringkast", "De nieuwe HomeMini naast de driefasige Gateway HomePro")
+
+
 def write(name, content):
     (OUT / f"{name}.svg").write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -1305,3 +1329,4 @@ if __name__ == "__main__":
     write("sigenstor-neo-eenfasig-5kva", neo_single_phase_5kva())
     write("sigenstor-neo-opbouw", neo_vs_classic())
     write("windturbine-windsnelheid-vermogen", wind_cube())
+    write("sigen-gateway-homemini-schaal", gateway_homemini_scale())
