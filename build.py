@@ -217,7 +217,8 @@ def faq_schema(items):
 
 def realisatie_figure(item, eager=False, css="realisatie", sizes="(max-width: 700px) 100vw, 380px", skip_link=""):
     """One installation card. skip_link drops the card's link when it points to the page it is shown on."""
-    facts = "".join(f"<li>{esc(fact)}</li>" for fact in item.get("facts", []))
+    place = [f'Geplaatst in {item["place"]}'] if item.get("place") else []
+    facts = "".join(f"<li>{esc(fact)}</li>" for fact in place + item.get("facts", []))
     image = img_tag(item["image"], item["alt"], sizes=sizes, eager=eager)
     link = (f'<a class="realisatie-link" href="{item["link"]}">{esc(item.get("link_label", "Lees meer"))}</a>'
             if item.get("link") and item["link"] != skip_link else "")
@@ -452,6 +453,7 @@ def tokens(posts, realisaties, sections, reviews):
         "faq": faq_block(load_faq()),
         **{f"realisaties_{brand}": brand_realisaties(realisaties, brand)
            for brand in sorted({b for item in realisaties for b in item.get("brands", [])})},
+        "realisaties_streek": realisatie_cards([item for item in realisaties if item.get("place")]),
         "reviews": reviews_block(reviews, 9),
         "reviews_short": reviews_block(reviews, 6),
         "cta": (ROOT / "templates" / "post-cta.html").read_text(encoding="utf-8"),
@@ -527,7 +529,8 @@ def organization_schema():
         "url": SITE_URL + "/", "email": SITE["email"], "telephone": SITE["phone_href"],
         "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo/smartpeak-logo.png"},
         "image": SITE_URL + "/assets/img/site/og-smartpeak.jpg",
-        "areaServed": [{"@type": "AdministrativeArea", "name": "Oost-Vlaanderen"},
+        "areaServed": [*({"@type": "City", "name": city} for city in SITE["cities"]),
+                       {"@type": "AdministrativeArea", "name": "Oost-Vlaanderen"},
                        {"@type": "AdministrativeArea", "name": "Vlaanderen"}],
         "knowsAbout": SITE["knows_about"],
         "sameAs": [s["url"] for s in SITE["social"]],

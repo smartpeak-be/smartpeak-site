@@ -33,7 +33,8 @@
     "setup": "sigenstor-gateway",
     "featured": true,
     "link": "/oplossingen/sigen-energy-gateway/",
-    "link_label": "Meer over de gateway"
+    "link_label": "Meer over de gateway",
+    "place": "Lokeren"
   },
   {
     "title": "Drie Dyness-batterijen bij een bestaande Solis-omvormer",
@@ -52,7 +53,8 @@
     "setup": "dyness-uitbreiding-solis",
     "featured": true,
     "link": "/artikels/thuisbatterij-bijplaatsen-bestaande-zonnepanelen/",
-    "link_label": "Batterij bijplaatsen bij zonnepanelen"
+    "link_label": "Batterij bijplaatsen bij zonnepanelen",
+    "place": "Moerbeke"
   },
   {
     "title": "Twee Zendure SolarFlow 2400 AC+ in de woonkamer",
@@ -88,7 +90,8 @@
     "setup": "sigenstor",
     "featured": true,
     "link": "/oplossingen/sigenergy-sigenstor/",
-    "link_label": "Meer over SigenStor"
+    "link_label": "Meer over SigenStor",
+    "place": "Stekene"
   },
   {
     "title": "Drie Zendure SolarFlow 2400 AC+ naast elkaar",
@@ -107,7 +110,8 @@
     "featured": true,
     "wide": true,
     "link": "/oplossingen/zendure-solarflow/",
-    "link_label": "Meer over SolarFlow AC+"
+    "link_label": "Meer over SolarFlow AC+",
+    "place": "Lokeren"
   },
   {
     "title": "Zendure SolarFlow 4000 Mix Pro",
@@ -139,7 +143,8 @@
       "zendure"
     ],
     "setup": "zendure-solarflow-2400-ac-plus",
-    "featured": true
+    "featured": true,
+    "place": "Moerbeke"
   },
   {
     "title": "Twee Dyness PowerBricks van 16 kWh",
@@ -158,7 +163,8 @@
     "setup": "klantcase-mattias-dyness-solis",
     "featured": true,
     "link": "/realisaties/klantcase-mattias-dyness-solis/",
-    "link_label": "Lees de klantcase"
+    "link_label": "Lees de klantcase",
+    "place": "Stekene"
   },
   {
     "title": "Omvormer koppelen en configureren",
