@@ -12,6 +12,11 @@
     "laadpaal",
     "noodstroom en back-up"
   ],
+  "cities": [
+    "Lokeren",
+    "Stekene",
+    "Sint-Niklaas"
+  ],
   "domain": "https://smartpeak.be",
   "email": "info@smartpeak.be",
   "phone": "+32 469 76 23 60",
@@ -78,6 +83,10 @@
     {
       "label": "Batterij, iets voor mij?",
       "path": "/batterij-iets-voor-mij/"
+    },
+    {
+      "label": "Lokeren en Waasland",
+      "path": "/thuisbatterij-lokeren-waasland/"
     },
     {
       "label": "Artikels",
